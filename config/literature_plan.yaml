@@ -1,0 +1,16 @@
+# config/literature_plan.yaml (spec v2.1 §4.3). L0: drafted by [LLM], approved by a human.
+# Queries whose term still holds a [CUSTOMIZE]/[MISSING] tag are not sent; they are listed as unresolved.
+lit_id: "[CUSTOMIZE: lit_<YYYY-MM-DD>_v1]"
+built_from: {topic_sha256: "[MISSING: sha256 of topic.yaml; `bio-workflow lit-check` records it]"}
+queries:                              # one block per enabled resource + one for methods
+  - {id: Q-topic, source: pubmed,     term: '"[CUSTOMIZE: topic terms]"'}
+  - {id: Q-atac,  source: pubmed,     term: '"[CUSTOMIZE: topic terms]" AND ("chromatin accessibility" OR ATAC-seq)'}
+  - {id: Q-cfdna, source: europepmc,  term: '"[CUSTOMIZE: topic terms]" AND ("cell-free DNA" OR cfDNA) AND (fragment* OR nucleosome*)'}
+  - {id: Q-mirna, source: pubmed,     term: '"[CUSTOMIZE: topic terms]" AND (microRNA OR miRNA)'}
+  - {id: Q-tf,    source: pubmed,     term: '"[CUSTOMIZE: TF names]" AND "[CUSTOMIZE: topic terms]"'}
+  - {id: Q-prot,  source: europepmc,  term: '"[CUSTOMIZE: topic terms]" AND (proteom*)'}
+  - {id: Q-metab, source: europepmc,  term: '"[CUSTOMIZE: topic terms]" AND (metabolom* OR "[CUSTOMIZE: co-enzyme]")'}
+  - {id: Q-methods, source: pubmed,   term: "[CUSTOMIZE: one query per tool/method named in run.yaml and analysis.yaml]"}
+filters: {date_range: "[CUSTOMIZE]", types: [journal-article, review, preprint], exclude_retracted: true}
+max_per_query: "[CUSTOMIZE]"
+approved_by: "[MISSING: reviewer]"

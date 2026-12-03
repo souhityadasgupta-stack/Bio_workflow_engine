@@ -1,0 +1,11 @@
+# config/qc_thresholds.yaml (spec v2.1 §5.6) — structure only; every value is [CUSTOMIZE].
+# Keys named min_<metric> / max_<metric> are compared to metric <metric> in the R.4 metrics table.
+# A null threshold is reported as "unconfigured", never as a pass.
+action_on_fail: "[CUSTOMIZE: flag_only | exclude | stop_run]"
+atac:  {min_frip: null, min_tss_enrichment: null, max_mito_fraction: null, max_dup_fraction: null}
+cfdna: {min_depth: null, max_dup_fraction: null, size_profile_check: null}
+ctdna: {min_target_coverage: null, min_consensus_family: null, max_contamination: null}
+mirna: {min_reads: null, max_unmatched_id_fraction: null}
+tf:    {expected_counts: {}, require_assembly_match: true}
+prot:  {max_fdr: null, min_proteins: null}
+metab: {max_qc_cv: null, min_annotation_level: null}

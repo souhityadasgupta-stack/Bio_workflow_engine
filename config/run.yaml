@@ -1,0 +1,25 @@
+# config/run.yaml (spec v2.1 §2.4). Tool choice per resource; tools are interchangeable examples.
+#
+# Stage keys read by the R-module runner (bio_workflow.modules):
+#   retrieve   R.1  {adapter: local | manual}            (default: local; files already in raw/)
+#   integrity  R.2  built-in (sha256 + published checksum)
+#   reconcile  R.3  built-in (file <-> sample_id <-> condition)
+#   preprocess R.4  {tool, params, trim, adapter: command | qc_only, command: [argv...], metrics: <path>}  (QC gate always runs)
+#   map        R.5  {tool, params, adapter: command | skip, command: [argv...]}
+#   quantify   R.6  {tool, params, adapter: command | processed_matrix, command: [...], matrix: <path>}
+#   anchor     R.7  built-in, reads modalities/<resource>/<run_id>/feature_annotation.tsv
+#   freeze     R.8  built-in
+# `command` is an argv list (no shell). Allowed substitutions: {sample} {out} {run_id} {resource} {project}.
+# A stage whose tool is still a placeholder refuses to run.
+run_label: "[CUSTOMIZE: short label used in run_id, no spaces]"
+resources:
+  atac:
+    preprocess: {tool: "[CUSTOMIZE: fastp | cutadapt | none]", params: "[CUSTOMIZE]", trim: "[CUSTOMIZE: true | false]"}
+    map:        {tool: "[CUSTOMIZE: bowtie2 | bwa-mem2]", params: "[CUSTOMIZE]"}
+    quantify:   {tool: "[CUSTOMIZE: macs3 | homer | processed_matrix]", params: "[CUSTOMIZE]"}
+    expected:   {feature_count: null}                # [CUSTOMIZE] for count gates
+  mirna:
+    route: "[CUSTOMIZE: raw | processed_matrix]"
+    id_reference: {db: miRBase, release: "[MISSING: release]"}
+  prot:
+    identify: {tool: "[CUSTOMIZE: DIA-NN | MaxQuant | FragPipe]", fasta: "[MISSING: proteome FASTA + release]"}

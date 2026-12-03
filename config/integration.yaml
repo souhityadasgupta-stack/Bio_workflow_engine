@@ -1,0 +1,10 @@
+# config/integration.yaml (spec v2.1 §5.6). Each rule's parameters are hashed into links.tsv (params_hash).
+assembly: "[CUSTOMIZE]"
+rules:
+  - {name: tf_in_peak,     family: overlap,     a: tf,    b: atac,  min_overlap_bp: null}
+  - {name: mirna_locus,    family: window,      a: mirna, b: atac,  anchor_on: "[CUSTOMIZE: precursor | host_promoter]", window_bp: null}
+  - {name: tf_mirna_prom,  family: window,      a: tf,    b: mirna, window_bp: null}
+  - {name: peak_to_gene,   family: assignment,  a: atac,  method: "[CUSTOMIZE: nearest_tss | window | contact_map]", window_bp: null}
+  - {name: mirna_target,   family: db_relation, a: mirna, db: "[CUSTOMIZE]", release: "[MISSING]", evidence_classes: []}
+  - {name: in_pathway,     family: membership,  a: "*",   db: "[CUSTOMIZE: Reactome | GO | KEGG]", release: "[MISSING]"}
+  - {name: same_subject,   family: same_subject, enabled: false}

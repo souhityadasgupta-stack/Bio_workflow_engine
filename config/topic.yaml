@@ -1,0 +1,24 @@
+# config/topic.yaml (spec v2.1 §2.2). Nothing downstream hard-codes a disease, organism or assay.
+# Every [CUSTOMIZE] / [MISSING] must be resolved before a real run (`bio-workflow validate --strict`).
+research_topic: "[CUSTOMIZE: plain-language research question]"
+organism: {taxon_id: "[CUSTOMIZE]", name: "[CUSTOMIZE]"}
+assembly: "[CUSTOMIZE: e.g. hg38, mm39, or 'none' for non-genomic resources]"
+annotation: {source: "[CUSTOMIZE: GENCODE | Ensembl | RefSeq]", release: "[MISSING: release]"}
+sample_design:
+  condition_field: "[CUSTOMIZE: samples.tsv column]"
+  baseline_level: "[CUSTOMIZE]"
+  contrasts:
+    - {name: "[CUSTOMIZE]", case: "[CUSTOMIZE]", control: "[CUSTOMIZE]"}
+  pairing_field: "[CUSTOMIZE: subject_id if several resources come from the same subjects, else null]"
+resources:                                    # enable any subset; add new ones freely
+  - {id: atac,   class: dna_chromatin,   material: "tissue nuclei",       enabled: true}
+  - {id: cfdna,  class: dna_cellfree,    material: "plasma",              enabled: false}
+  - {id: ctdna,  class: dna_variant,     material: "plasma + germline",   enabled: false}
+  - {id: mirna,  class: rna_small,       material: "tissue or biofluid",  enabled: true}
+  - {id: tf,     class: regulatory_site, material: "ChIP/motif resource", enabled: true}
+  - {id: prot,   class: protein,         material: "[CUSTOMIZE]",         enabled: false}
+  - {id: metab,  class: metabolite,      material: "[CUSTOMIZE]",         enabled: false}
+literature_scope:
+  keywords: "[CUSTOMIZE]"
+  date_range: "[CUSTOMIZE]"
+  languages: "[CUSTOMIZE]"

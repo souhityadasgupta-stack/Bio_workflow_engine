@@ -1,0 +1,8 @@
+# config/analysis.yaml (spec v2.1 §5.6). Method, version, parameters and seeds go to run_summary.json.
+differential: {method: "[CUSTOMIZE]", padj_method: "[CUSTOMIZE: BH | …]", thresholds: {effect: null, padj: null}}
+concordance:  {test: "[CUSTOMIZE: fisher | permutation]", background: "[CUSTOMIZE]", n_perm: null, seed: null}
+correlation:  {method: "[CUSTOMIZE]", enabled: false}
+enrichment:   {method: "[CUSTOMIZE: ORA | GSEA]", gene_sets: "[CUSTOMIZE]", release: "[MISSING]"}
+multiomic:    {method: "[CUSTOMIZE: none | MOFA+ | DIABLO]", params: {}}
+predictive:   {enabled: false, model: "[CUSTOMIZE]", cv: "[CUSTOMIZE: nested k-fold]", seed: null}
+profiles:     {window_bp: null, bin_bp: null, test: "[CUSTOMIZE]"}
